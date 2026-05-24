@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インターン生紹介 - プロフィール型（採用サイト風）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .top-bar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .top-bar h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .top-bar p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-tab {
+            padding: 18px 40px;
+            background: white;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab.active {
+            color: #1e3c72;
+            border-bottom-color: #1e3c72;
+            background: #f8f9fa;
+        }
+        
+        .nav-tab:hover {
+            background: #f8f9fa;
+            color: #1e3c72;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 50px 40px;
+            color: white;
+            position: relative;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .profile-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+        
+        .profile-info {
+            flex: 1;
+            padding-top: 20px;
+        }
+        
+        .profile-name {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .profile-title {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .profile-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .profile-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .profile-body {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #1e3c72;
+        }
+        
+        .info-box-label {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .info-box-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .responsibility-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .responsibility-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .responsibility-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .responsibility-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .comment-section {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #dee2e6;
+            position: relative;
+        }
+        
+        .comment-icon {
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            background: #1e3c72;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .comment-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            margin-top: 10px;
+        }
+        
+        .comment-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.8;
+            font-style: italic;
+        }
+        
+        .aptitude-tag {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(245,87,108,0.3);
+        }
+        
+        .profile-footer {
+            background: #f8f9fa;
+            padding: 25px 40px;
+            border-top: 2px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-date {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .footer-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .action-button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-primary {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .action-primary:hover {
+            background: #163057;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30,60,114,0.3);
+        }
+        
+        .action-secondary {
+            background: white;
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+        }
+        
+        .action-secondary:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <h1>🎓 インターン生プロフィール</h1>
+        <p>Pattern 4: 採用サイト風プロフィール型デザイン</p>
+    </div>
+    
+    <div class="nav-tabs">
+        <button class="nav-tab active">山田 太郎</button>
+        <button class="nav-tab">佐藤 花子</button>
+        <button class="nav-tab">鈴木 一郎</button>
+        <button class="nav-tab">田中 美咲</button>
+    </div>
+    
+    <div class="container">
+        <!-- プロフィール1 -->
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-main">
+                    <div class="profile-photo">👨‍💼</div>
+                    <div class="profile-info">
+                        <div class="profile-name">山田 太郎（仮名）</div>
+                        <div class="profile-title">東京大学 | インターン生</div>
+                        <div class="profile-badges">
+                            <span class="profile-badge">📍 東京拠点</span>
+                            <span class="profile-badge">👨 男性</span>
+                            <span class="profile-badge">📅 2024/04/01配属</span>
+                            <span class="profile-badge">🆔 INT-2024-001</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-body">
+                <div class="section">
+                    <div class="section-title">
+                        <span>📋</span>
+                        <span>基本情報</span>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-box-label">社員番号</div>
+                            <div class="info-box-value">INT-2024-001</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-box-label">性別</div>
+                            <div class="info-box-value">男性</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-box-label">大学名</div>
+                            <div class="info-box-value">東京大学</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-box-label">参加拠点</div>
+                            <div class="info-box-value">東京拠点</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-box-label">配属日</div>
+                            <div class="info-box-value">2024年4月1日</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-box-label">勤務期間</div>
+                            <div class="info-box-value">6ヶ月</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <span>👥</span>
+                        <span>責任者情報</span>
+                    </div>
+                    <div class="responsibility-section">
+                        <div class="responsibility-card">
+                            <div class="responsibility-title">エリア責任者</div>
+                            <div class="responsibility-name">佐藤部長</div>
+                        </div>
+                        <div class="responsibility-card">
+                            <div class="responsibility-title">部署責任者</div>
+                            <div class="responsibility-name">鈴木課長</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <span>🎯</span>
+                        <span>適性検査結果</span>
+                    </div>
+                    <div class="aptitude-tag">タイプA - リーダーシップ型</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">
+                        <span>💬</span>
+                        <span>人事所感</span>
+                    </div>
+                    <div class="comment-section">
+                        <div class="comment-icon">💭</div>
+                        <div class="comment-title">人事担当者からのコメント</div>
+                        <div class="comment-text">
+                            「積極的にコミュニケーションを取り、チームメンバーとの連携が素晴らしい。技術力も高く、将来有望な人材。プロジェクトマネジメントスキルも期待できる。自ら課題を見つけて解決する姿勢が評価できる。配属先からも高い評価を得ており、リーダーシップを発揮している。今後の成長が非常に楽しみな人材である。」
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-footer">
+                <div class="footer-date">
+                    📅 最終更新: 2024年1月20日 | ✅ 評価完了
+                </div>
+                <div class="footer-actions">
+                    <button class="action-button action-secondary">📊 評価履歴</button>
+                    <button class="action-button action-primary">📝 評価を追加</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- プロフィール2（佐藤花子） -->
+        <div class="profile-card" style="display:none;">
+            <!-- 同様の構造でプロフィール作成可能 -->
+        </div>
+    </div>
+    
+    <script>
+        // タブ切り替え機能（デモ用）
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                alert('タブ切り替え機能はデモ版です。実装時に各プロフィールを表示します。');
+            });
+        });
+    </script>
+</body>
+</html>

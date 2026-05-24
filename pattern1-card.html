@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インターン生紹介 - カード型（Netflix風）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: white;
+            position: relative;
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .card-meta {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .card-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            font-size: 13px;
+        }
+        
+        .info-label {
+            color: #a0aec0;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .info-value {
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .card-comment {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin-top: 15px;
+        }
+        
+        .comment-title {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .comment-text {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 インターン生メンバー紹介</h1>
+        <p>Pattern 1: Netflix風カード型デザイン</p>
+    </div>
+    
+    <div class="container">
+        <div class="cards-grid">
+            <!-- カード1 -->
+            <div class="card">
+                <div class="card-image">
+                    <span>👨‍💼</span>
+                    <div class="card-badge">東京拠点</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-name">山田 太郎（仮名）</div>
+                    <div class="card-meta">社員番号: INT-2024-001 | 男性</div>
+                    
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">大学</span>
+                            <span class="info-value">東京大学</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">配属日</span>
+                            <span class="info-value">2024/04/01</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">エリア責任者</span>
+                            <span class="info-value">佐藤部長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">部署責任者</span>
+                            <span class="info-value">鈴木課長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">適性検査</span>
+                            <span class="info-value">タイプA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-comment">
+                        <div class="comment-title">人事所感</div>
+                        <div class="comment-text">
+                            積極的にコミュニケーションを取り、チームメンバーとの連携が素晴らしい。技術力も高く、将来有望な人材。プロジェクトマネジメントスキルも期待できる。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- カード2 -->
+            <div class="card">
+                <div class="card-image">
+                    <span>👩‍💼</span>
+                    <div class="card-badge">大阪拠点</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-name">佐藤 花子（仮名）</div>
+                    <div class="card-meta">社員番号: INT-2024-002 | 女性</div>
+                    
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">大学</span>
+                            <span class="info-value">京都大学</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">配属日</span>
+                            <span class="info-value">2024/04/01</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">エリア責任者</span>
+                            <span class="info-value">田中部長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">部署責任者</span>
+                            <span class="info-value">高橋課長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">適性検査</span>
+                            <span class="info-value">タイプB</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-comment">
+                        <div class="comment-title">人事所感</div>
+                        <div class="comment-text">
+                            分析力に優れ、データドリブンな意思決定ができる。細部へのこだわりが強く、品質管理においても期待大。チームのムードメーカー的存在。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- カード3 -->
+            <div class="card">
+                <div class="card-image">
+                    <span>👨‍🎓</span>
+                    <div class="card-badge">名古屋拠点</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-name">鈴木 一郎（仮名）</div>
+                    <div class="card-meta">社員番号: INT-2024-003 | 男性</div>
+                    
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">大学</span>
+                            <span class="info-value">早稲田大学</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">配属日</span>
+                            <span class="info-value">2024/05/01</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">エリア責任者</span>
+                            <span class="info-value">伊藤部長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">部署責任者</span>
+                            <span class="info-value">渡辺課長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">適性検査</span>
+                            <span class="info-value">タイプC</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-comment">
+                        <div class="comment-title">人事所感</div>
+                        <div class="comment-text">
+                            クリエイティブな発想力が光る。既存の枠にとらわれない提案ができ、イノベーションを生み出す素質あり。学習意欲も高く成長が楽しみ。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- カード4 -->
+            <div class="card">
+                <div class="card-image">
+                    <span>👩‍🎓</span>
+                    <div class="card-badge">福岡拠点</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-name">田中 美咲（仮名）</div>
+                    <div class="card-meta">社員番号: INT-2024-004 | 女性</div>
+                    
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-label">大学</span>
+                            <span class="info-value">慶應義塾大学</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">配属日</span>
+                            <span class="info-value">2024/05/01</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">エリア責任者</span>
+                            <span class="info-value">中村部長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">部署責任者</span>
+                            <span class="info-value">小林課長</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">適性検査</span>
+                            <span class="info-value">タイプA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-comment">
+                        <div class="comment-title">人事所感</div>
+                        <div class="comment-text">
+                            リーダーシップを発揮し、プロジェクトを前進させる推進力がある。問題解決能力も高く、困難な状況でも冷静に対処できる。将来の幹部候補。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
